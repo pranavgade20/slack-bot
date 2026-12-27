@@ -1,0 +1,60 @@
+{
+  "display_information": {
+    "name": "AGI Bot",
+    "description": "Run Claude Code in Slack threads using your own account",
+    "background_color": "#284f4c"
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": true,
+      "messages_tab_enabled": false,
+      "messages_tab_read_only_enabled": true
+    },
+    "bot_user": {
+      "display_name": "AGI Bot",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "files:write",
+        "app_mentions:read",
+        "chat:write",
+        "channels:history",
+        "channels:read",
+        "channels:manage",
+        "groups:history",
+        "groups:read",
+        "groups:write",
+        "users:read",
+        "users:read.email",
+        "assistant:write",
+        "emoji:read",
+        "files:read",
+        "reactions:read",
+        "reactions:write",
+        "links:read"
+      ]
+    },
+    "pkce_enabled": false
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "app_home_opened",
+        "app_mention",
+        "message.groups",
+        "reaction_added"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "is_mcp_enabled": false,
+    "token_rotation_enabled": false,
+    "app_level_token_rotation_enabled": false
+  }
+}

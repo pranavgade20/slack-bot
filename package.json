@@ -1,0 +1,27 @@
+{
+  "name": "slack-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "build": "esbuild src/bot/main.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/bot.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/bot.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "5.0.5"
+  },
+  "description": "Slack Socket Mode bot for running Fen agents in threads",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}

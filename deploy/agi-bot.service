@@ -1,0 +1,18 @@
+[Unit]
+Description=Slack bot for Fen
+After=network-online.target docker.service fen.service
+Wants=network-online.target
+
+[Service]
+# Replace fenbot and its home directory with your Fen operator.
+User=fenbot
+WorkingDirectory=/home/fenbot
+EnvironmentFile=/home/fenbot/.agi/slack.env
+EnvironmentFile=/home/fenbot/.agi/bot.env
+ExecStart=/usr/bin/env node /home/fenbot/.agi/bot.mjs
+Restart=always
+RestartSec=5
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
